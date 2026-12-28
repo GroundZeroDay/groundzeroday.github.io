@@ -1,0 +1,119 @@
+:root {
+    --graphite: #1C2024;
+    --gunmetal: #30363A;
+    --copper: #D4A477;
+    --silver: #BFC3C5;
+    --ivory: #F3F0EB;
+    --dark-copper: #89572F;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--ivory);
+    color: var(--graphite);
+    font-family: Inter, system-ui, sans-serif;
+    line-height: 1.6;
+}
+
+.site-header {
+    background: var(--graphite);
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--copper);
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.brand-zero {
+    color: var(--ivory);
+    font-family: ui-monospace, Consolas, monospace;
+}
+
+.brand-mark {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+}
+
+.brand-mark::before,
+.brand-mark::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--copper);
+}
+
+.brand-mark::before {
+    top: 0;
+    left: 0;
+    border-right: 0;
+    border-bottom: 0;
+}
+
+.brand-mark::after {
+    bottom: 0;
+    right: 0;
+    border-left: 0;
+    border-top: 0;
+}
+
+.prompt {
+    color: var(--ivory);
+    font-family: ui-monospace, Consolas, monospace;
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.navigation a {
+    color: var(--silver);
+    text-decoration: none;
+}
+
+.navigation a:hover,
+.navigation a[aria-current="page"] {
+    color: var(--copper);
+}
+
+.site-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 5%;
+}
+
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: var(--graphite);
+    color: var(--silver);
+    padding: 20px 5%;
+    font-size: 13px;
+}

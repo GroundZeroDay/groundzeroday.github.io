@@ -1,0 +1,6 @@
+title: Ground Zero Day
+description: Personal cybersecurity portfolio, research, and technical projects.
+url: "https://groundzeroday.github.io"
+baseurl: ""
+theme: minima
+markdown: kramdown

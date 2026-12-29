@@ -5,3 +5,90 @@ layout: default
 <section class="home-intro">
     {{ content }}
 </section>
+
+{% assign featured_project = site.projects
+    | where: "featured", true
+    | sort: "date"
+    | reverse
+    | first %}
+
+{% if featured_project %}
+
+<section class="home-section">
+
+    <h2>Featured Project</h2>
+
+    <article class="featured-project">
+
+        {% if featured_project.image and featured_project.image_alt %}
+            <img
+                src="{{ featured_project.image | relative_url }}"
+                alt="{{ featured_project.image_alt | escape }}"
+                loading="lazy">
+        {% endif %}
+
+        <div class="featured-content">
+
+            <h3>
+                <a href="{{ featured_project.url | relative_url }}">
+                    {{ featured_project.title | escape }}
+                </a>
+            </h3>
+
+            <p>{{ featured_project.description | escape }}</p>
+
+        </div>
+
+    </article>
+
+</section>
+
+{% endif %}
+
+{% assign latest_entries = site.projects
+    | concat: site.research
+    | concat: site.field_notes
+    | concat: site.presentations
+    | sort: "date"
+    | reverse %}
+
+{% if featured_project %}
+    {% assign latest_entries = latest_entries
+        | where_exp: "item", "item.url != featured_project.url" %}
+{% endif %}
+
+{% if latest_entries.size > 0 %}
+
+<section class="home-section">
+
+    <h2>Latest Entries</h2>
+
+    <ul class="latest-list">
+
+        {% for item in latest_entries limit:4 %}
+
+            <li class="latest-entry">
+
+                <div class="entry-meta">
+                    {{ item.collection | replace: "_", " " | capitalize }}
+                    ·
+                    {{ item.date | date: "%b %d, %Y" }}
+                </div>
+
+                <h3>
+                    <a href="{{ item.url | relative_url }}">
+                        {{ item.title | escape }}
+                    </a>
+                </h3>
+
+                <p>{{ item.description | escape }}</p>
+
+            </li>
+
+        {% endfor %}
+
+    </ul>
+
+</section>
+
+{% endif %}

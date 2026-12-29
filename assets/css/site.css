@@ -181,3 +181,99 @@ body {
 .section-empty {
     color: var(--gunmetal);
 }
+
+/* ========================================
+   Homepage content sections
+   ======================================== */
+
+.home-section {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--silver);
+}
+
+.home-section h2 {
+    margin: 0 0 24px;
+    font-size: 1.5rem;
+}
+
+.featured-project {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+    border: 1px solid var(--silver);
+    border-radius: 4px;
+}
+
+.featured-project img {
+    width: 100%;
+    max-width: 420px;
+    object-fit: cover;
+}
+
+.featured-content {
+    flex: 1 1 260px;
+    padding: 28px;
+}
+
+.featured-content h3 {
+    margin: 0 0 12px;
+    font-size: 1.75rem;
+}
+
+.featured-content a {
+    color: var(--graphite);
+    text-decoration: none;
+}
+
+.featured-content a:hover {
+    color: var(--dark-copper);
+}
+
+.featured-content p {
+    margin: 0;
+    color: var(--gunmetal);
+}
+
+/* ========================================
+   Latest entries
+   ======================================== */
+
+.latest-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.latest-entry {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--silver);
+}
+
+.latest-entry:last-child {
+    border-bottom: none;
+}
+
+.entry-meta {
+    font-size: 0.8rem;
+    color: var(--dark-copper);
+    font-weight: 600;
+}
+
+.latest-entry h3 {
+    margin: 8px 0;
+    font-size: 1.25rem;
+}
+
+.latest-entry a {
+    color: var(--graphite);
+    text-decoration: none;
+}
+
+.latest-entry a:hover {
+    color: var(--dark-copper);
+}
+
+.latest-entry p {
+    margin: 0;
+    color: var(--gunmetal);
+}

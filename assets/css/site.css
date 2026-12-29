@@ -117,3 +117,29 @@ body {
     padding: 20px 5%;
     font-size: 13px;
 }
+
+/* ========================================
+   Homepage
+   ======================================== */
+
+.home-intro {
+    padding: clamp(40px, 7vw, 90px) 0;
+    border-bottom: 1px solid var(--silver);
+}
+
+.home-intro h1 {
+    max-width: 18ch;
+    margin: 0 0 24px;
+    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+}
+
+.home-intro p {
+    max-width: 62ch;
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.75;
+    color: var(--gunmetal);
+}

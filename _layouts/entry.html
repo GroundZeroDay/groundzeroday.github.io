@@ -1,0 +1,19 @@
+---
+layout: default
+---
+
+<article class="entry">
+
+    <header class="entry-header">
+        <h1>{{ page.title | escape }}</h1>
+
+        {% if page.description %}
+            <p>{{ page.description | escape }}</p>
+        {% endif %}
+    </header>
+
+    <div class="entry-content">
+        {{ content }}
+    </div>
+
+</article>

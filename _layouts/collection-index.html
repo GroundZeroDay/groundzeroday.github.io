@@ -1,0 +1,43 @@
+---
+layout: default
+---
+
+<section class="collection-index">
+
+    {{ content }}
+
+    {% assign selected_collection = site.collections
+        | where: "label", page.collection_key
+        | first %}
+
+    {% assign entries = selected_collection.docs %}
+
+    <div class="entry-list">
+
+        {% for item in entries %}
+
+            <article class="entry-card">
+
+                <h2>
+                    <a href="{{ item.url | relative_url }}">
+                        {{ item.title | escape }}
+                    </a>
+                </h2>
+
+                {% if item.description %}
+                    <p>{{ item.description | escape }}</p>
+                {% endif %}
+
+            </article>
+
+        {% else %}
+
+            <p class="section-empty">
+                No entries published yet.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>

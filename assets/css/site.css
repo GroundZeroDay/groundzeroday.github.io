@@ -546,10 +546,11 @@ a:focus-visible {
 }
 
 /* ========================================
-   Collection landing pages
+   Section landing pages and shared masthead
    ======================================== */
 
-.layout-collection-index .site-main {
+.layout-collection-index .site-main,
+.layout-page .site-main {
     max-width: none;
     margin: 0;
     padding: 0;
@@ -1146,4 +1147,13 @@ a:focus-visible {
         display: inline-flex;
         align-items: center;
     }
+}
+
+/* Standalone Markdown pages reuse the technical article reading column. */
+.page-copy {
+    padding-top: 0;
+}
+
+.page-copy > :first-child {
+    margin-top: 0;
 }

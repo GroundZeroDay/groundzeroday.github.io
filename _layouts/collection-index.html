@@ -6,14 +6,7 @@ layout: default
 {% assign entries = selected_collection.docs | where_exp: "item", "item.published != false" | sort: "date" | reverse %}
 
 <div class="collection-index">
-    <header class="collection-masthead">
-        <div class="collection-masthead-inner">
-            <h1>{{ page.title | escape }}</h1>
-            {% if page.description %}
-                <p>{{ page.description | escape }}</p>
-            {% endif %}
-        </div>
-    </header>
+    {% include section-masthead.html %}
 
     <div class="collection-content">
         {% if content and content != empty %}

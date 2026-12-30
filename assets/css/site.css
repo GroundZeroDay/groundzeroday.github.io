@@ -546,41 +546,503 @@ a:focus-visible {
 }
 
 /* ========================================
-   Collection listings (existing layout)
+   Collection landing pages
    ======================================== */
 
-.entry-list {
+.layout-collection-index .site-main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.collection-masthead {
+    background: var(--graphite);
+    color: var(--silver);
+    border-bottom: 3px solid var(--copper);
+}
+
+.collection-masthead-inner {
+    max-width: var(--site-width);
+    margin: 0 auto;
+    padding: clamp(28px, 4vw, 52px) var(--gutter);
     display: grid;
-    gap: 20px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 20px 48px;
+}
+
+.collection-masthead h1 {
+    margin: 0;
+    color: var(--copper);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+}
+
+.collection-masthead p {
+    margin: 0;
+    max-width: 55ch;
+    font-size: clamp(1rem, 1.3vw, 1.125rem);
+    line-height: 1.65;
+}
+
+.collection-content {
+    max-width: var(--site-width);
+    margin: 0 auto;
+    padding: 34px var(--gutter) 48px;
+}
+
+.collection-intro > :first-child {
+    margin-top: 0;
+}
+
+.collection-intro > :last-child {
+    margin-bottom: 28px;
+}
+
+.collection-more {
     margin-top: 32px;
 }
 
-.entry-card {
-    padding: 24px;
-    border: 1px solid var(--silver);
-    border-radius: 4px;
-}
-
-.entry-card h2 {
-    margin: 0 0 8px;
-}
-
-.entry-card h2 a {
-    color: var(--graphite);
-    text-decoration: none;
-}
-
-.entry-card h2 a:hover {
-    color: var(--dark-copper);
-}
-
-.entry-card p {
+.section-empty {
     margin: 0;
     color: var(--gunmetal);
 }
 
-.section-empty {
+/* Projects and presentation covers use the existing shared card. */
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.portfolio-grid--talks {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 390px), 1fr));
+}
+
+.project-card--listing,
+.project-card--presentation {
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.project-card--listing .project-card-body,
+.project-card--presentation .project-card-body {
+    flex: 1;
+    padding: 22px;
+    gap: 10px;
+}
+
+.project-card--listing .project-card-title,
+.project-card--presentation .project-card-title {
+    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+}
+
+.project-card--listing.project-card--text {
+    border-top: 3px solid var(--copper);
+}
+
+.project-card--listing.project-card--text .project-card-body {
+    align-content: center;
+    min-height: 160px;
+}
+
+.project-status {
+    margin: 8px 0 0;
+    color: var(--dark-copper);
+    font-size: 0.8125rem;
+    font-weight: 650;
+}
+
+/* No cover? Use the real title, not a fabricated slide or project image. */
+.project-card--presentation.project-card--text {
+    background: var(--graphite);
+    border: 0;
+    border-top: 3px solid var(--copper);
+}
+
+.project-card--presentation.project-card--text:nth-child(even) {
+    background: var(--gunmetal);
+}
+
+.project-card--presentation.project-card--text .project-card-body {
+    min-height: 180px;
+    align-content: center;
+}
+
+.project-card--presentation.project-card--text .entry-meta,
+.project-card--presentation.project-card--text .project-card-title a {
+    color: var(--copper);
+}
+
+.project-card--presentation.project-card--text .project-card-description {
+    color: var(--silver);
+}
+
+.project-card--presentation.project-card--text a:hover {
+    color: var(--ivory);
+}
+
+.project-card--presentation.project-card--text a:focus-visible {
+    outline-color: var(--copper);
+}
+
+/* Research opens with the most recent publication; older entries are a journal. */
+.project-card--research {
+    display: grid;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.project-card--research.project-card--has-cover {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+}
+
+.project-card--research .project-card-media {
+    align-self: stretch;
+    aspect-ratio: auto;
+    min-height: 240px;
+}
+
+.project-card--research .project-card-body {
+    padding: clamp(22px, 3.5vw, 38px);
+    align-content: center;
+    gap: 12px;
+}
+
+.project-card--research .project-card-title {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+
+.project-card--research.project-card--text {
+    border-left: 3px solid var(--copper);
+}
+
+.collection-journal .latest-entry {
+    padding: 22px 0;
+    gap: 22px;
+}
+
+.collection-journal .latest-entry:first-child {
+    padding-top: 0;
+}
+
+.collection-journal .latest-entry h2 {
+    font-size: clamp(1.2rem, 1.8vw, 1.4rem);
+    margin: 0;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+}
+
+.collection-journal .latest-entry h2 a {
+    color: var(--graphite);
+    text-decoration: none;
+}
+
+.collection-journal .latest-entry h2 a:hover {
+    color: var(--dark-copper);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.collection-journal .latest-description {
+    font-size: 0.9375rem;
+    max-width: 78ch;
+}
+
+/* ========================================
+   Technical article layout and Markdown
+   ======================================== */
+
+.entry {
+    max-width: 880px;
+    margin: 0 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.entry-header {
+    padding-bottom: 28px;
+    border-bottom: 2px solid var(--copper);
+}
+
+.entry-back {
+    display: inline-block;
+    color: var(--dark-copper);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.entry-back:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.entry-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin: 0 0 16px;
+    align-items: center;
+}
+
+.entry-detail {
+    color: var(--dark-copper);
+    font-size: 0.75rem;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.035em;
+}
+
+.entry-detail + .entry-detail {
+    border-left: 1px solid var(--rule);
+    padding-left: 12px;
+}
+
+.entry-detail.entry-status {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 3px 8px;
+}
+
+.entry-header h1 {
+    font-size: clamp(2rem, 4vw, 3.125rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    margin: 0;
+}
+
+.entry-summary {
+    margin: 16px 0 0;
     color: var(--gunmetal);
+    font-size: clamp(1rem, 1.5vw, 1.1875rem);
+    line-height: 1.65;
+    max-width: 70ch;
+}
+
+.entry-content {
+    padding-top: 8px;
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.entry-content h2 {
+    margin: 36px 0 14px;
+    font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+}
+
+.entry-content h3 {
+    margin: 26px 0 12px;
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+.entry-content h4,
+.entry-content h5,
+.entry-content h6 {
+    margin: 24px 0 10px;
+    line-height: 1.4;
+}
+
+.entry-content p,
+.entry-content ul,
+.entry-content ol {
+    margin: 0 0 16px;
+}
+
+.entry-content > :first-child {
+    margin-top: 24px;
+}
+
+.entry-content li + li {
+    margin-top: 6px;
+}
+
+.entry-content a {
+    color: var(--dark-copper);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.entry-content a:hover {
+    color: var(--graphite);
+}
+
+.entry-content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 24px auto;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+}
+
+.entry-content figure {
+    margin: 24px 0;
+}
+
+.entry-content figure img {
+    margin: 0 auto;
+}
+
+.entry-content figcaption {
+    margin-top: 8px;
+    color: var(--gunmetal);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* Inline code stays light; fenced blocks get the graphite terminal treatment. */
+.entry-content code {
+    background: var(--paper);
+    color: var(--dark-copper);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.875em;
+    padding: 0.1em 0.3em;
+}
+
+.entry-content pre {
+    margin: 20px 0 24px;
+    padding: 20px;
+    background: var(--graphite);
+    color: var(--ivory);
+    border-left: 3px solid var(--copper);
+    border-radius: 4px;
+    overflow-x: auto;
+    max-width: 100%;
+    line-height: 1.65;
+    white-space: pre;
+    overflow-wrap: normal;
+    tab-size: 4;
+}
+
+.entry-content pre code {
+    color: inherit;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font-size: 0.875rem;
+}
+
+/* Rouge token colors stay inside the branded palette. */
+.entry-content .highlight .c,
+.entry-content .highlight .c1,
+.entry-content .highlight .cm {
+    color: var(--silver);
+}
+
+.entry-content .highlight .k,
+.entry-content .highlight .kd,
+.entry-content .highlight .kn,
+.entry-content .highlight .s,
+.entry-content .highlight .s1,
+.entry-content .highlight .s2 {
+    color: var(--copper);
+}
+
+.entry-content blockquote {
+    margin: 24px 0;
+    padding: 16px 22px;
+    background: var(--paper);
+    border-left: 3px solid var(--copper);
+    color: var(--gunmetal);
+}
+
+.entry-content blockquote > :last-child {
+    margin-bottom: 0;
+}
+
+.entry-content hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 32px 0;
+}
+
+/* Native Markdown tables remain readable, including wide technical tables. */
+.entry-content table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 20px 0 28px;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.entry-content th,
+.entry-content td {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--rule);
+    overflow-wrap: anywhere;
+}
+
+.entry-content th {
+    background: #EAE6DF;
+    color: var(--graphite);
+    font-weight: 650;
+}
+
+.entry-content td {
+    background: var(--paper);
+}
+
+.entry-content tr:nth-child(even) td {
+    background: #EAE6DF;
+}
+
+.entry-content th:first-child,
+.entry-content td:first-child {
+    min-width: 9rem;
+    background: var(--graphite);
+    color: var(--copper);
+    border-bottom-color: #41484B;
+    border-right: 1px solid #41484B;
+    font-weight: 600;
+}
+
+.entry-content th:first-child:nth-last-child(2),
+.entry-content td:first-child:nth-last-child(2) {
+    width: 37%;
+}
+
+.entry-content tr:nth-child(even) td:first-child {
+    background: var(--gunmetal);
+}
+
+.entry-content th:last-child {
+    min-width: 10rem;
+}
+
+.entry-content td:first-child a {
+    color: var(--copper);
+}
+
+.entry-content td:first-child code {
+    background: var(--gunmetal);
+    color: var(--ivory);
+    border-color: #50575B;
+}
+
+.entry-content td:first-child a:focus-visible {
+    outline-color: var(--copper);
 }
 
 /* ========================================
@@ -608,6 +1070,16 @@ a:focus-visible {
     .home-editorial--split .home-latest {
         border-left: none;
         padding-left: 0;
+    }
+
+    .collection-masthead-inner,
+    .project-card--research.project-card--has-cover {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-card--research .project-card-media {
+        aspect-ratio: 16 / 9;
+        min-height: 0;
     }
 }
 
@@ -652,6 +1124,19 @@ a:focus-visible {
     .project-card--compact .project-card-media {
         aspect-ratio: 16 / 9;
         min-height: 0;
+    }
+
+    .collection-content {
+        padding-top: 24px;
+    }
+
+    .collection-journal .latest-entry {
+        gap: 12px;
+    }
+
+    .entry-content th,
+    .entry-content td {
+        padding: 10px 12px;
     }
 }
 

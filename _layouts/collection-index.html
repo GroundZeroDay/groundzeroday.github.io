@@ -2,42 +2,68 @@
 layout: default
 ---
 
-<section class="collection-index">
+{% assign selected_collection = site.collections | where: "label", page.collection_key | first %}
+{% assign entries = selected_collection.docs | where_exp: "item", "item.published != false" | sort: "date" | reverse %}
 
-    {{ content }}
+<div class="collection-index">
+    <header class="collection-masthead">
+        <div class="collection-masthead-inner">
+            <h1>{{ page.title | escape }}</h1>
+            {% if page.description %}
+                <p>{{ page.description | escape }}</p>
+            {% endif %}
+        </div>
+    </header>
 
-    {% assign selected_collection = site.collections
-        | where: "label", page.collection_key
-        | first %}
+    <div class="collection-content">
+        {% if content and content != empty %}
+            <div class="collection-intro">{{ content }}</div>
+        {% endif %}
 
-    {% assign entries = selected_collection.docs %}
+        {% if entries.size > 0 %}
+            {% case page.collection_key %}
+                {% when "projects" %}
+                    <div class="portfolio-grid">
+                        {% for item in entries %}
+                            {% include project-card.html project=item variant="listing" %}
+                        {% endfor %}
+                    </div>
 
-    <div class="entry-list">
+                {% when "research" %}
+                    {% assign lead_research = entries | first %}
+                    {% include project-card.html project=lead_research variant="research" %}
 
-        {% for item in entries %}
+                    {% if entries.size > 1 %}
+                        <section class="collection-more" aria-labelledby="more-research-heading">
+                            <div class="section-heading">
+                                <h2 id="more-research-heading">More research</h2>
+                            </div>
+                            <ul class="latest-list collection-journal">
+                                {% for item in entries %}
+                                    {% unless item.url == lead_research.url %}
+                                        {% include latest-entry.html entry=item variant="section" %}
+                                    {% endunless %}
+                                {% endfor %}
+                            </ul>
+                        </section>
+                    {% endif %}
 
-            <article class="entry-card">
+                {% when "presentations" %}
+                    <div class="portfolio-grid portfolio-grid--talks">
+                        {% for item in entries %}
+                            {% include project-card.html project=item variant="presentation" %}
+                        {% endfor %}
+                    </div>
 
-                <h2>
-                    <a href="{{ item.url | relative_url }}">
-                        {{ item.title | escape }}
-                    </a>
-                </h2>
-
-                {% if item.description %}
-                    <p>{{ item.description | escape }}</p>
-                {% endif %}
-
-            </article>
-
+                {% else %}
+                    <ul class="latest-list collection-journal">
+                        {% for item in entries %}
+                            {% include latest-entry.html entry=item variant="section" %}
+                        {% endfor %}
+                    </ul>
+            {% endcase %}
         {% else %}
-
-            <p class="section-empty">
-                No entries published yet.
-            </p>
-
-        {% endfor %}
-
+            <p class="section-empty">No entries published yet.</p>
+        {% endif %}
     </div>
-
-</section>
+</div>

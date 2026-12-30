@@ -1,5 +1,6 @@
 {% comment %}
-    Shared project preview. Both variants use the same Markdown metadata.
+    Shared preview for projects, research and presentations.
+    All variants use the same Markdown metadata.
     A cover is optional; require alt text before displaying an image.
     Optional image_fit: cover is appropriate for photos, not evidence screenshots.
 {% endcomment %}
@@ -22,19 +23,27 @@
     {% endif %}
 
     <div class="project-card-body">
-        {% if card_variant == "featured" or card_project.topic %}
+        {% if card_variant == "featured" or card_project.topic or card_variant == "research" or card_variant == "presentation" %}
             <p class="entry-meta">
                 {% if card_variant == "featured" %}Project{% if card_project.topic %} &middot; {% endif %}{% endif %}
-                {% if card_project.topic %}{{ card_project.topic | escape }}{% endif %}
+                {% if card_project.topic %}{{ card_project.topic | escape }}{% elsif card_variant == "research" %}Research{% elsif card_variant == "presentation" %}Presentation{% endif %}
+                {% if card_variant == "research" or card_variant == "presentation" %}
+                    {% if card_project.date %} &middot; <time datetime="{{ card_project.date | date: '%Y-%m-%d' }}">{{ card_project.date | date: "%b %d, %Y" }}</time>{% endif %}
+                {% endif %}
             </p>
         {% endif %}
 
-        <h3 class="project-card-title">
-            <a href="{{ card_project.url | relative_url | escape }}">{{ card_project.title | escape }}</a>
-        </h3>
+        {% if card_variant == "listing" or card_variant == "research" or card_variant == "presentation" %}
+            <h2 class="project-card-title"><a href="{{ card_project.url | relative_url | escape }}">{{ card_project.title | escape }}</a></h2>
+        {% else %}
+            <h3 class="project-card-title"><a href="{{ card_project.url | relative_url | escape }}">{{ card_project.title | escape }}</a></h3>
+        {% endif %}
 
         {% if card_project.description %}
             <p class="project-card-description">{{ card_project.description | escape }}</p>
+        {% endif %}
+        {% if card_variant == "listing" and card_project.status %}
+            <p class="project-status">{{ card_project.status | escape }}</p>
         {% endif %}
     </div>
 

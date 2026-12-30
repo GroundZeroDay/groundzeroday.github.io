@@ -2,18 +2,37 @@
 layout: default
 ---
 
+{% assign parent_section = site.pages | where: "collection_key", page.collection | first %}
+
 <article class="entry">
-
     <header class="entry-header">
-        <h1>{{ page.title | escape }}</h1>
+        {% if parent_section %}
+            <a class="entry-back" href="{{ parent_section.url | relative_url | escape }}">
+                <span aria-hidden="true">&larr;</span> {{ parent_section.title | escape }}
+            </a>
+        {% endif %}
 
+        {% if page.collection or page.topic or page.date or page.status or page.updated %}
+            <div class="entry-details">
+                {% if parent_section %}<span class="entry-detail">{{ parent_section.title | escape }}</span>{% endif %}
+                {% if page.topic %}<span class="entry-detail">{{ page.topic | escape }}</span>{% endif %}
+                {% if page.date %}
+                    <time class="entry-detail" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%b %d, %Y" }}</time>
+                {% endif %}
+                {% if page.status %}<span class="entry-detail entry-status">{{ page.status | escape }}</span>{% endif %}
+                {% if page.updated %}
+                    <span class="entry-detail">Updated <time datetime="{{ page.updated | date: '%Y-%m-%d' }}">{{ page.updated | date: "%b %d, %Y" }}</time></span>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <h1>{{ page.title | escape }}</h1>
         {% if page.description %}
-            <p>{{ page.description | escape }}</p>
+            <p class="entry-summary">{{ page.description | escape }}</p>
         {% endif %}
     </header>
 
     <div class="entry-content">
         {{ content }}
     </div>
-
 </article>

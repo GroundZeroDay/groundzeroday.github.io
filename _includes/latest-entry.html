@@ -24,9 +24,13 @@
     {% endif %}
 
     <div class="latest-entry-body">
-        <p class="entry-meta">{{ latest_category | escape }}</p>
-
-        <h3><a href="{{ latest_item.url | relative_url | escape }}">{{ latest_item.title | escape }}</a></h3>
+        {% if include.variant == "section" %}
+            {% if latest_item.topic %}<p class="entry-meta">{{ latest_item.topic | escape }}</p>{% endif %}
+            <h2><a href="{{ latest_item.url | relative_url | escape }}">{{ latest_item.title | escape }}</a></h2>
+        {% else %}
+            <p class="entry-meta">{{ latest_category | escape }}</p>
+            <h3><a href="{{ latest_item.url | relative_url | escape }}">{{ latest_item.title | escape }}</a></h3>
+        {% endif %}
 
         {% if latest_item.description %}
             <p class="latest-description">{{ latest_item.description | escape }}</p>

@@ -3,8 +3,12 @@ layout: default
 ---
 
 <section class="home-intro">
-    {{ content }}
+    <div class="home-inner">
+        {{ content }}
+    </div>
 </section>
+
+<div class="home-content">
 
 {% assign featured_project = site.projects
     | where: "featured", true
@@ -92,3 +96,5 @@ layout: default
 </section>
 
 {% endif %}
+
+</div>

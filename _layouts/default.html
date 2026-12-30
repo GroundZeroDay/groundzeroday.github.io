@@ -11,9 +11,11 @@
 </head>
 <body class="layout-{{ page.layout | default: 'default' | escape }}">
 
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
     {% include header.html %}
 
-    <main class="site-main">
+    <main class="site-main" id="main-content" tabindex="-1">
         {{ content }}
     </main>
 

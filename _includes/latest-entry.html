@@ -1,0 +1,36 @@
+{% comment %} The same date and category treatment can also be reused on section landing pages. {% endcomment %}
+{% assign latest_item = include.entry %}
+
+{% case latest_item.collection %}
+    {% when "projects" %}
+        {% assign latest_category = "Projects" %}
+    {% when "research" %}
+        {% assign latest_category = "Research" %}
+    {% when "field_notes" %}
+        {% assign latest_category = "Field Notes" %}
+    {% when "presentations" %}
+        {% assign latest_category = "Presentations" %}
+    {% else %}
+        {% assign latest_category = latest_item.collection | replace: "_", " " | capitalize %}
+{% endcase %}
+
+<li class="latest-entry{% unless latest_item.date %} latest-entry--undated{% endunless %}">
+
+    {% if latest_item.date %}
+        <time class="latest-date" datetime="{{ latest_item.date | date: '%Y-%m-%d' }}">
+            <span class="latest-date-day">{{ latest_item.date | date: "%d" }}</span>
+            <span class="latest-date-month">{{ latest_item.date | date: "%b %Y" }}</span>
+        </time>
+    {% endif %}
+
+    <div class="latest-entry-body">
+        <p class="entry-meta">{{ latest_category | escape }}</p>
+
+        <h3><a href="{{ latest_item.url | relative_url | escape }}">{{ latest_item.title | escape }}</a></h3>
+
+        {% if latest_item.description %}
+            <p class="latest-description">{{ latest_item.description | escape }}</p>
+        {% endif %}
+    </div>
+
+</li>

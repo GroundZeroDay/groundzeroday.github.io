@@ -1,0 +1,41 @@
+{% comment %}
+    Shared project preview. Both variants use the same Markdown metadata.
+    A cover is optional; require alt text before displaying an image.
+    Optional image_fit: cover is appropriate for photos, not evidence screenshots.
+{% endcomment %}
+{% assign card_project = include.project %}
+{% assign card_variant = include.variant | default: "compact" %}
+{% assign card_has_cover = false %}
+{% if card_project.image and card_project.image != empty and card_project.image_alt and card_project.image_alt != empty %}
+    {% assign card_has_cover = true %}
+{% endif %}
+
+<article class="project-card project-card--{{ card_variant | escape }}{% if card_has_cover %} project-card--has-cover{% else %} project-card--text{% endif %}">
+
+    {% if card_has_cover %}
+        <div class="project-card-media{% if card_project.image_fit == 'cover' %} project-card-media--crop{% endif %}">
+            <img src="{{ card_project.image | relative_url | escape }}"
+                 alt="{{ card_project.image_alt | escape }}"
+                 {% if card_variant != "featured" %}loading="lazy"{% endif %}
+                 decoding="async">
+        </div>
+    {% endif %}
+
+    <div class="project-card-body">
+        {% if card_variant == "featured" or card_project.topic %}
+            <p class="entry-meta">
+                {% if card_variant == "featured" %}Project{% if card_project.topic %} &middot; {% endif %}{% endif %}
+                {% if card_project.topic %}{{ card_project.topic | escape }}{% endif %}
+            </p>
+        {% endif %}
+
+        <h3 class="project-card-title">
+            <a href="{{ card_project.url | relative_url | escape }}">{{ card_project.title | escape }}</a>
+        </h3>
+
+        {% if card_project.description %}
+            <p class="project-card-description">{{ card_project.description | escape }}</p>
+        {% endif %}
+    </div>
+
+</article>

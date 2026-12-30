@@ -1,26 +1,22 @@
 <header class="site-header">
+    <div class="site-header-inner">
 
-    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Ground Zero Day home">
+        <a class="brand" href="{{ '/' | relative_url | escape }}" aria-label="Ground Zero Day home">
+            <span class="brand-mark" aria-hidden="true">
+                <span class="prompt">&gt;_</span>
+            </span>
+            <span>Ground Zer<span class="brand-zero">0</span> Day</span>
+        </a>
 
-        <span class="brand-mark" aria-hidden="true">
-            <span class="prompt">&gt;_</span>
-        </span>
+        <nav class="navigation" aria-label="Main navigation">
+            {% assign nav_pages = site.pages | where_exp: "item", "item.nav_order != nil" | sort: "nav_order" %}
 
-        <span>Ground Zer<span class="brand-zero">0</span> Day</span>
+            {% for item in nav_pages %}
+                <a href="{{ item.url | relative_url | escape }}"{% if page.url == item.url %} aria-current="page"{% elsif page.collection and item.collection_key == page.collection %} class="navigation-section"{% endif %}>
+                    {{ item.nav_title | default: item.title | escape }}
+                </a>
+            {% endfor %}
+        </nav>
 
-    </a>
-
-    <nav class="navigation" aria-label="Main navigation">
-
-        {% assign nav_pages = site.pages | where_exp: "item", "item.nav_order != nil" | sort: "nav_order" %}
-
-        {% for item in nav_pages %}
-            <a href="{{ item.url | relative_url }}"
-               {% if page.url == item.url %}aria-current="page"{% endif %}>
-                {{ item.nav_title | default: item.title | escape }}
-            </a>
-        {% endfor %}
-
-    </nav>
-
+    </div>
 </header>

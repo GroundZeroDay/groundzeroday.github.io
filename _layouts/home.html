@@ -2,99 +2,83 @@
 layout: default
 ---
 
-<section class="home-intro">
+<section class="home-intro" aria-label="Introduction">
     <div class="home-inner">
         {{ content }}
     </div>
 </section>
 
-<div class="home-content">
-
-{% assign featured_project = site.projects
-    | where: "featured", true
-    | sort: "date"
-    | reverse
-    | first %}
-
-{% if featured_project %}
-
-<section class="home-section">
-
-    <h2>Featured Project</h2>
-
-    <article class="featured-project">
-
-        {% if featured_project.image and featured_project.image_alt %}
-            <img
-                src="{{ featured_project.image | relative_url }}"
-                alt="{{ featured_project.image_alt | escape }}"
-                loading="lazy">
-        {% endif %}
-
-        <div class="featured-content">
-
-            <h3>
-                <a href="{{ featured_project.url | relative_url }}">
-                    {{ featured_project.title | escape }}
-                </a>
-            </h3>
-
-            <p>{{ featured_project.description | escape }}</p>
-
-        </div>
-
-    </article>
-
-</section>
-
-{% endif %}
+{% comment %} Collect once, then reuse the same documents for each homepage component. {% endcomment %}
+{% assign ordered_projects = site.projects | where_exp: "item", "item.published != false" | sort: "date" | reverse %}
+{% assign featured_project = ordered_projects | where: "featured", true | first %}
+{% assign more_projects = ordered_projects %}
 
 {% assign latest_entries = site.projects
     | concat: site.research
     | concat: site.field_notes
     | concat: site.presentations
+    | where_exp: "item", "item.published != false"
     | sort: "date"
     | reverse %}
 
+{% comment %} Do not repeat the featured project in the other homepage sections. {% endcomment %}
 {% if featured_project %}
-    {% assign latest_entries = latest_entries
-        | where_exp: "item", "item.url != featured_project.url" %}
+    {% assign more_projects = more_projects | where_exp: "item", "item.url != featured_project.url" %}
+    {% assign latest_entries = latest_entries | where_exp: "item", "item.url != featured_project.url" %}
 {% endif %}
 
-{% if latest_entries.size > 0 %}
+<div class="home-content">
 
-<section class="home-section">
+    {% if featured_project or latest_entries.size > 0 %}
+        <div class="home-editorial{% if featured_project and latest_entries.size > 0 %} home-editorial--split{% endif %}">
 
-    <h2>Latest Entries</h2>
+            {% if featured_project %}
+                <section class="home-feature" aria-labelledby="featured-heading">
+                    <div class="section-heading">
+                        <h2 id="featured-heading">Featured Project</h2>
+                        <a class="section-link" href="{{ '/projects/' | relative_url | escape }}">All projects <span aria-hidden="true">&rarr;</span></a>
+                    </div>
 
-    <ul class="latest-list">
+                    {% include project-card.html project=featured_project variant="featured" %}
+                </section>
+            {% endif %}
 
-        {% for item in latest_entries limit:4 %}
+            {% if latest_entries.size > 0 %}
+                <section class="home-latest" aria-labelledby="latest-heading">
+                    <div class="section-heading">
+                        <h2 id="latest-heading">Latest Entries</h2>
+                    </div>
 
-            <li class="latest-entry">
+                    <ul class="latest-list">
+                        {% for item in latest_entries limit:4 %}
+                            {% include latest-entry.html entry=item %}
+                        {% endfor %}
+                    </ul>
+                </section>
+            {% endif %}
 
-                <div class="entry-meta">
-                    {{ item.collection | replace: "_", " " | capitalize }}
-                    ·
-                    {{ item.date | date: "%b %d, %Y" }}
-                </div>
+        </div>
+    {% endif %}
 
-                <h3>
-                    <a href="{{ item.url | relative_url }}">
-                        {{ item.title | escape }}
-                    </a>
-                </h3>
+    {% if more_projects.size > 0 %}
+        <section class="home-more" aria-labelledby="more-projects-heading">
+            <div class="section-heading">
+                <h2 id="more-projects-heading">{% if featured_project %}More Projects{% else %}Projects{% endif %}</h2>
+                {% unless featured_project %}
+                    <a class="section-link" href="{{ '/projects/' | relative_url | escape }}">All projects <span aria-hidden="true">&rarr;</span></a>
+                {% endunless %}
+            </div>
 
-                <p>{{ item.description | escape }}</p>
+            <div class="home-project-grid">
+                {% for item in more_projects limit:2 %}
+                    {% include project-card.html project=item variant="compact" %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
 
-            </li>
-
-        {% endfor %}
-
-    </ul>
-
-</section>
-
-{% endif %}
+    {% unless featured_project or latest_entries.size > 0 or more_projects.size > 0 %}
+        <p class="home-empty">No publications yet.</p>
+    {% endunless %}
 
 </div>

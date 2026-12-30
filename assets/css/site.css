@@ -1,0 +1,1159 @@
+/* ========================================
+   GZD design tokens and base styles
+   ======================================== */
+
+:root {
+    --graphite: #1C2024;
+    --gunmetal: #30363A;
+    --copper: #D4A477;
+    --silver: #BFC3C5;
+    --ivory: #F3F0EB;
+    --dark-copper: #89572F;
+
+    /* Neutral surfaces derived from the editorial palette. */
+    --paper: #FAF8F4;
+    --rule: #D4CEC5;
+    --site-width: 1200px;
+    --gutter: clamp(20px, 4.5vw, 48px);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--ivory);
+    color: var(--graphite);
+    font-family: Inter, system-ui, sans-serif;
+    line-height: 1.6;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--dark-copper);
+    outline-offset: 4px;
+}
+
+.skip-link {
+    position: absolute;
+    top: 8px;
+    left: var(--gutter);
+    z-index: 10;
+    padding: 10px 16px;
+    background: var(--ivory);
+    color: var(--graphite);
+    transform: translateY(calc(-100% - 16px));
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+/* ========================================
+   Shared page chrome
+   ======================================== */
+
+.site-header {
+    background: var(--graphite);
+    border-bottom: 1px solid #41484B;
+}
+
+.site-header-inner {
+    max-width: var(--site-width);
+    margin: 0 auto;
+    padding: 15px var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px 30px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--copper);
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.brand-zero {
+    color: var(--ivory);
+    font-family: ui-monospace, Consolas, monospace;
+}
+
+.brand-mark {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    display: grid;
+    place-items: center;
+}
+
+.brand-mark::before,
+.brand-mark::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--copper);
+}
+
+.brand-mark::before {
+    top: 0;
+    left: 0;
+    border-right: 0;
+    border-bottom: 0;
+}
+
+.brand-mark::after {
+    bottom: 0;
+    right: 0;
+    border-left: 0;
+    border-top: 0;
+}
+
+.prompt {
+    color: var(--ivory);
+    font-family: ui-monospace, Consolas, monospace;
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+}
+
+.navigation a {
+    color: var(--silver);
+    text-decoration: none;
+    padding: 5px 0;
+    font-size: 0.9375rem;
+}
+
+.navigation a:hover,
+.navigation a[aria-current="page"],
+.navigation a.navigation-section {
+    color: var(--copper);
+}
+
+.site-header a:focus-visible,
+.site-footer a:focus-visible {
+    outline-color: var(--copper);
+}
+
+.site-main {
+    flex: 1;
+    width: 100%;
+    max-width: var(--site-width);
+    margin: auto;
+    padding: 40px var(--gutter);
+}
+
+.site-footer {
+    background: var(--graphite);
+    color: var(--silver);
+    border-top: 1px solid #41484B;
+    font-size: 0.8125rem;
+}
+
+.site-footer-inner {
+    max-width: var(--site-width);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 18px var(--gutter);
+}
+
+.footer-brand {
+    color: var(--copper);
+    font-weight: 600;
+}
+
+.site-footer a {
+    color: var(--copper);
+    text-underline-offset: 3px;
+}
+
+/* ========================================
+   Homepage: editorial masthead
+   ======================================== */
+
+.layout-home .site-main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.home-intro {
+    background: var(--graphite);
+    color: var(--ivory);
+    border-bottom: 3px solid var(--copper);
+}
+
+.home-inner {
+    max-width: var(--site-width);
+    margin: 0 auto;
+    padding: clamp(32px, 4.8vw, 64px) var(--gutter);
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: end;
+    gap: clamp(24px, 4vw, 56px);
+}
+
+.home-intro h1 {
+    margin: 0;
+    font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+}
+
+.home-intro h1 strong {
+    display: block;
+    color: var(--copper);
+    font-weight: inherit;
+}
+
+.home-intro p {
+    max-width: 45ch;
+    margin: 0;
+    font-size: clamp(1rem, 1.3vw, 1.125rem);
+    line-height: 1.65;
+    color: var(--silver);
+}
+
+.home-content {
+    max-width: var(--site-width);
+    margin: 0 auto;
+    padding: 34px var(--gutter) 48px;
+}
+
+.home-editorial {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.home-editorial--split {
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+    gap: clamp(24px, 3vw, 40px);
+}
+
+.home-editorial--split .home-latest {
+    border-left: 1px solid var(--rule);
+    padding-left: clamp(20px, 2.4vw, 32px);
+}
+
+.home-feature,
+.home-latest,
+.home-more {
+    min-width: 0;
+}
+
+.section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 0 0 13px;
+    margin: 0 0 18px;
+    border-bottom: 1px solid var(--rule);
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: clamp(1.3rem, 2vw, 1.55rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+}
+
+.section-link {
+    color: var(--dark-copper);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.section-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ========================================
+   Reusable project previews
+   ======================================== */
+
+.project-card {
+    min-width: 0;
+}
+
+.project-card-media {
+    position: relative;
+    background: var(--graphite);
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border-top: 2px solid var(--copper);
+}
+
+.project-card-media img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Opt in for project photographs when filling the frame is desirable. */
+.project-card-media--crop img {
+    object-fit: cover;
+}
+
+.project-card-body {
+    min-width: 0;
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    overflow-wrap: anywhere;
+}
+
+.entry-meta {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.045em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--dark-copper);
+}
+
+.project-card-title {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+.project-card-title a,
+.latest-entry h3 a {
+    color: var(--graphite);
+    text-decoration: none;
+}
+
+.project-card-title a:hover,
+.latest-entry h3 a:hover {
+    color: var(--dark-copper);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.project-card-description {
+    margin: 0;
+    color: var(--gunmetal);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+.project-card--featured .project-card-media {
+    border-radius: 4px;
+}
+
+.project-card--featured .project-card-body {
+    padding: 18px 0 0;
+    gap: 10px;
+}
+
+.project-card--featured .project-card-title {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+/* No fabricated placeholder image: use a text-led branded feature instead. */
+.project-card--featured.project-card--text {
+    background: var(--graphite);
+    border-top: 3px solid var(--copper);
+    border-radius: 4px;
+}
+
+.project-card--featured.project-card--text .project-card-body {
+    padding: clamp(22px, 3.5vw, 38px);
+    gap: 14px;
+    min-height: 190px;
+    align-content: center;
+}
+
+.project-card--featured.project-card--text .entry-meta,
+.project-card--featured.project-card--text .project-card-title a {
+    color: var(--copper);
+}
+
+.project-card--featured.project-card--text .project-card-title a:hover {
+    color: var(--ivory);
+}
+
+.project-card--featured.project-card--text .project-card-title a:focus-visible {
+    outline-color: var(--copper);
+}
+
+.project-card--featured.project-card--text .project-card-description {
+    color: var(--silver);
+}
+
+.home-more {
+    margin-top: 32px;
+}
+
+.home-project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 18px;
+}
+
+.project-card--compact {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    display: grid;
+    min-width: 0;
+}
+
+.project-card--compact.project-card--has-cover {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+}
+
+.project-card--compact .project-card-media {
+    aspect-ratio: 16 / 10;
+    min-height: 132px;
+    border-top: 0;
+    border-bottom: 2px solid var(--copper);
+}
+
+.project-card--compact:nth-child(even) .project-card-media {
+    position: relative;
+    background: var(--gunmetal);
+}
+
+.project-card--compact .project-card-body {
+    padding: 18px;
+    align-content: center;
+}
+
+.project-card--compact.project-card--text {
+    border-left: 3px solid var(--copper);
+}
+
+/* ========================================
+   Chronological latest entries
+   ======================================== */
+
+.latest-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.latest-entry {
+    display: grid;
+    grid-template-columns: 70px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.latest-entry:first-child {
+    padding-top: 0;
+}
+
+.latest-entry:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.latest-entry--undated {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.latest-date {
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    padding: 12px 4px;
+    background: var(--graphite);
+    color: var(--silver);
+    line-height: 1.15;
+}
+
+.latest-entry:nth-child(even) .latest-date {
+    background: var(--gunmetal);
+}
+
+.latest-date-day {
+    color: var(--copper);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+}
+
+.latest-date-month {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.latest-entry-body {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.latest-entry h3 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+}
+
+.latest-description {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--gunmetal);
+}
+
+.home-empty {
+    margin: 0;
+    color: var(--gunmetal);
+}
+
+/* ========================================
+   Section landing pages and shared masthead
+   ======================================== */
+
+.layout-collection-index .site-main,
+.layout-page .site-main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.collection-masthead {
+    background: var(--graphite);
+    color: var(--silver);
+    border-bottom: 3px solid var(--copper);
+}
+
+.collection-masthead-inner {
+    max-width: var(--site-width);
+    margin: 0 auto;
+    padding: clamp(28px, 4vw, 52px) var(--gutter);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 20px 48px;
+}
+
+.collection-masthead h1 {
+    margin: 0;
+    color: var(--copper);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+}
+
+.collection-masthead p {
+    margin: 0;
+    max-width: 55ch;
+    font-size: clamp(1rem, 1.3vw, 1.125rem);
+    line-height: 1.65;
+}
+
+.collection-content {
+    max-width: var(--site-width);
+    margin: 0 auto;
+    padding: 34px var(--gutter) 48px;
+}
+
+.collection-intro > :first-child {
+    margin-top: 0;
+}
+
+.collection-intro > :last-child {
+    margin-bottom: 28px;
+}
+
+.collection-more {
+    margin-top: 32px;
+}
+
+.section-empty {
+    margin: 0;
+    color: var(--gunmetal);
+}
+
+/* Projects and presentation covers use the existing shared card. */
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.portfolio-grid--talks {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 390px), 1fr));
+}
+
+.project-card--listing,
+.project-card--presentation {
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.project-card--listing .project-card-body,
+.project-card--presentation .project-card-body {
+    flex: 1;
+    padding: 22px;
+    gap: 10px;
+}
+
+.project-card--listing .project-card-title,
+.project-card--presentation .project-card-title {
+    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+}
+
+.project-card--listing.project-card--text {
+    border-top: 3px solid var(--copper);
+}
+
+.project-card--listing.project-card--text .project-card-body {
+    align-content: center;
+    min-height: 160px;
+}
+
+.project-status {
+    margin: 8px 0 0;
+    color: var(--dark-copper);
+    font-size: 0.8125rem;
+    font-weight: 650;
+}
+
+/* No cover? Use the real title, not a fabricated slide or project image. */
+.project-card--presentation.project-card--text {
+    background: var(--graphite);
+    border: 0;
+    border-top: 3px solid var(--copper);
+}
+
+.project-card--presentation.project-card--text:nth-child(even) {
+    background: var(--gunmetal);
+}
+
+.project-card--presentation.project-card--text .project-card-body {
+    min-height: 180px;
+    align-content: center;
+}
+
+.project-card--presentation.project-card--text .entry-meta,
+.project-card--presentation.project-card--text .project-card-title a {
+    color: var(--copper);
+}
+
+.project-card--presentation.project-card--text .project-card-description {
+    color: var(--silver);
+}
+
+.project-card--presentation.project-card--text a:hover {
+    color: var(--ivory);
+}
+
+.project-card--presentation.project-card--text a:focus-visible {
+    outline-color: var(--copper);
+}
+
+/* Research opens with the most recent publication; older entries are a journal. */
+.project-card--research {
+    display: grid;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.project-card--research.project-card--has-cover {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+}
+
+.project-card--research .project-card-media {
+    align-self: stretch;
+    aspect-ratio: auto;
+    min-height: 240px;
+}
+
+.project-card--research .project-card-body {
+    padding: clamp(22px, 3.5vw, 38px);
+    align-content: center;
+    gap: 12px;
+}
+
+.project-card--research .project-card-title {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+
+.project-card--research.project-card--text {
+    border-left: 3px solid var(--copper);
+}
+
+.collection-journal .latest-entry {
+    padding: 22px 0;
+    gap: 22px;
+}
+
+.collection-journal .latest-entry:first-child {
+    padding-top: 0;
+}
+
+.collection-journal .latest-entry h2 {
+    font-size: clamp(1.2rem, 1.8vw, 1.4rem);
+    margin: 0;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+}
+
+.collection-journal .latest-entry h2 a {
+    color: var(--graphite);
+    text-decoration: none;
+}
+
+.collection-journal .latest-entry h2 a:hover {
+    color: var(--dark-copper);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.collection-journal .latest-description {
+    font-size: 0.9375rem;
+    max-width: 78ch;
+}
+
+/* ========================================
+   Technical article layout and Markdown
+   ======================================== */
+
+.entry {
+    max-width: 880px;
+    margin: 0 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.entry-header {
+    padding-bottom: 28px;
+    border-bottom: 2px solid var(--copper);
+}
+
+.entry-back {
+    display: inline-block;
+    color: var(--dark-copper);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.entry-back:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.entry-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin: 0 0 16px;
+    align-items: center;
+}
+
+.entry-detail {
+    color: var(--dark-copper);
+    font-size: 0.75rem;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.035em;
+}
+
+.entry-detail + .entry-detail {
+    border-left: 1px solid var(--rule);
+    padding-left: 12px;
+}
+
+.entry-detail.entry-status {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 3px 8px;
+}
+
+.entry-header h1 {
+    font-size: clamp(2rem, 4vw, 3.125rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    margin: 0;
+}
+
+.entry-summary {
+    margin: 16px 0 0;
+    color: var(--gunmetal);
+    font-size: clamp(1rem, 1.5vw, 1.1875rem);
+    line-height: 1.65;
+    max-width: 70ch;
+}
+
+.entry-content {
+    padding-top: 8px;
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.entry-content h2 {
+    margin: 36px 0 14px;
+    font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+}
+
+.entry-content h3 {
+    margin: 26px 0 12px;
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+.entry-content h4,
+.entry-content h5,
+.entry-content h6 {
+    margin: 24px 0 10px;
+    line-height: 1.4;
+}
+
+.entry-content p,
+.entry-content ul,
+.entry-content ol {
+    margin: 0 0 16px;
+}
+
+.entry-content > :first-child {
+    margin-top: 24px;
+}
+
+.entry-content li + li {
+    margin-top: 6px;
+}
+
+.entry-content a {
+    color: var(--dark-copper);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.entry-content a:hover {
+    color: var(--graphite);
+}
+
+.entry-content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 24px auto;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+}
+
+.entry-content figure {
+    margin: 24px 0;
+}
+
+.entry-content figure img {
+    margin: 0 auto;
+}
+
+.entry-content figcaption {
+    margin-top: 8px;
+    color: var(--gunmetal);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* Inline code stays light; fenced blocks get the graphite terminal treatment. */
+.entry-content code {
+    background: var(--paper);
+    color: var(--dark-copper);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.875em;
+    padding: 0.1em 0.3em;
+}
+
+.entry-content pre {
+    margin: 20px 0 24px;
+    padding: 20px;
+    background: var(--graphite);
+    color: var(--ivory);
+    border-left: 3px solid var(--copper);
+    border-radius: 4px;
+    overflow-x: auto;
+    max-width: 100%;
+    line-height: 1.65;
+    white-space: pre;
+    overflow-wrap: normal;
+    tab-size: 4;
+}
+
+.entry-content pre code {
+    color: inherit;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font-size: 0.875rem;
+}
+
+/* Rouge token colors stay inside the branded palette. */
+.entry-content .highlight .c,
+.entry-content .highlight .c1,
+.entry-content .highlight .cm {
+    color: var(--silver);
+}
+
+.entry-content .highlight .k,
+.entry-content .highlight .kd,
+.entry-content .highlight .kn,
+.entry-content .highlight .s,
+.entry-content .highlight .s1,
+.entry-content .highlight .s2 {
+    color: var(--copper);
+}
+
+.entry-content blockquote {
+    margin: 24px 0;
+    padding: 16px 22px;
+    background: var(--paper);
+    border-left: 3px solid var(--copper);
+    color: var(--gunmetal);
+}
+
+.entry-content blockquote > :last-child {
+    margin-bottom: 0;
+}
+
+.entry-content hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 32px 0;
+}
+
+/* Native Markdown tables remain readable, including wide technical tables. */
+.entry-content table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 20px 0 28px;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.entry-content th,
+.entry-content td {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--rule);
+    overflow-wrap: anywhere;
+}
+
+.entry-content th {
+    background: #EAE6DF;
+    color: var(--graphite);
+    font-weight: 650;
+}
+
+.entry-content td {
+    background: var(--paper);
+}
+
+.entry-content tr:nth-child(even) td {
+    background: #EAE6DF;
+}
+
+.entry-content th:first-child,
+.entry-content td:first-child {
+    min-width: 9rem;
+    background: var(--graphite);
+    color: var(--copper);
+    border-bottom-color: #41484B;
+    border-right: 1px solid #41484B;
+    font-weight: 600;
+}
+
+.entry-content th:first-child:nth-last-child(2),
+.entry-content td:first-child:nth-last-child(2) {
+    width: 37%;
+}
+
+.entry-content tr:nth-child(even) td:first-child {
+    background: var(--gunmetal);
+}
+
+.entry-content th:last-child {
+    min-width: 10rem;
+}
+
+.entry-content td:first-child a {
+    color: var(--copper);
+}
+
+.entry-content td:first-child code {
+    background: var(--gunmetal);
+    color: var(--ivory);
+    border-color: #50575B;
+}
+
+.entry-content td:first-child a:focus-visible {
+    outline-color: var(--copper);
+}
+
+/* ========================================
+   Responsive layout and input accessibility
+   ======================================== */
+
+@media (max-width: 800px) {
+    .site-header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .home-inner {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 18px;
+    }
+
+    .home-editorial--split {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .home-editorial--split .home-latest {
+        border-left: none;
+        padding-left: 0;
+    }
+
+    .collection-masthead-inner,
+    .project-card--research.project-card--has-cover {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-card--research .project-card-media {
+        aspect-ratio: 16 / 9;
+        min-height: 0;
+    }
+}
+
+@media (max-width: 420px) {
+    .brand {
+        font-size: 18px;
+    }
+
+    .navigation {
+        gap: 2px 16px;
+    }
+
+    .navigation a {
+        font-size: 0.875rem;
+    }
+
+    .home-content {
+        padding-top: 24px;
+    }
+
+    .section-heading {
+        gap: 6px 10px;
+    }
+
+    .latest-entry {
+        grid-template-columns: 60px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .latest-entry--undated {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .latest-date-month {
+        font-size: 0.625rem;
+    }
+
+    .project-card--compact.project-card--has-cover {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-card--compact .project-card-media {
+        aspect-ratio: 16 / 9;
+        min-height: 0;
+    }
+
+    .collection-content {
+        padding-top: 24px;
+    }
+
+    .collection-journal .latest-entry {
+        gap: 12px;
+    }
+
+    .entry-content th,
+    .entry-content td {
+        padding: 10px 12px;
+    }
+}
+
+@media (pointer: coarse) {
+    .navigation a {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+    }
+}
+
+/* Standalone Markdown pages reuse the technical article reading column. */
+.page-copy {
+    padding-top: 0;
+}
+
+.page-copy > :first-child {
+    margin-top: 0;
+}

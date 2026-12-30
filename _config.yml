@@ -1,0 +1,48 @@
+title: Ground Zero Day
+description: Personal cybersecurity portfolio, research, and technical projects.
+url: "https://groundzeroday.github.io"
+baseurl: ""
+markdown: kramdown
+
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+  research:
+    output: true
+    permalink: /research/:name/
+
+  field_notes:
+    output: true
+    permalink: /field-notes/:name/
+
+  presentations:
+    output: true
+    permalink: /presentations/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: entry
+
+  - scope:
+      path: ""
+      type: research
+    values:
+      layout: entry
+
+  - scope:
+      path: ""
+      type: field_notes
+    values:
+      layout: entry
+
+  - scope:
+      path: ""
+      type: presentations
+    values:
+      layout: entry

@@ -124,7 +124,6 @@ a:focus-visible {
     font-family: ui-monospace, Consolas, monospace;
     transform: translateY(-3px);
 }
-}
 
 .navigation {
     display: flex;

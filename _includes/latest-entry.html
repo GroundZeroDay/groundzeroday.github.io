@@ -14,7 +14,9 @@
         {% assign latest_category = latest_item.collection | replace: "_", " " | capitalize %}
 {% endcase %}
 
-<li class="latest-entry{% unless latest_item.date %} latest-entry--undated{% endunless %}">
+<<li class="latest-entry{% unless latest_item.date %} latest-entry--undated{% endunless %}"
+    data-archive-item
+    data-archive-search="{{ latest_item.title | escape }} {{ latest_item.description | escape }} {{ latest_item.topic | escape }} {{ latest_item.tags | join: ' ' | escape }} {{ latest_category | escape }}">
 
     {% if latest_item.date %}
         <time class="latest-date" datetime="{{ latest_item.date | date: '%Y-%m-%d' }}">

@@ -11,7 +11,9 @@
     {% assign card_has_cover = true %}
 {% endif %}
 
-<article class="project-card project-card--{{ card_variant | escape }}{% if card_has_cover %} project-card--has-cover{% else %} project-card--text{% endif %}">
+<article class="project-card project-card--{{ card_variant | escape }}{% if card_has_cover %} project-card--has-cover{% else %} project-card--text{% endif %}"
+         data-archive-item
+         data-archive-search="{{ card_project.title | escape }} {{ card_project.description | escape }} {{ card_project.topic | escape }} {{ card_project.tags | join: ' ' | escape }} {{ card_project.status | escape }}">
 
     {% if card_has_cover %}
         <div class="project-card-media{% if card_project.image_fit == 'cover' %} project-card-media--crop{% endif %}">

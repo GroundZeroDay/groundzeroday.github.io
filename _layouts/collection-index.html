@@ -5,18 +5,46 @@ layout: default
 {% assign selected_collection = site.collections | where: "label", page.collection_key | first %}
 {% assign entries = selected_collection.docs | where_exp: "item", "item.published != false" | sort: "date" | reverse %}
 
-<div class="collection-index">
+{% assign page_size = 10 %}
+{% if page.collection_key == "projects" or page.collection_key == "presentations" %}
+    {% assign page_size = 6 %}
+{% endif %}
+
+<div class="collection-index"
+     data-collection-archive
+     data-page-size="{{ page_size }}">
+
     {% include section-masthead.html %}
 
     <div class="collection-content">
+
         {% if content and content != empty %}
             <div class="collection-intro">{{ content }}</div>
         {% endif %}
 
         {% if entries.size > 0 %}
+
+            <div class="archive-toolbar" data-archive-controls hidden>
+                <div class="archive-search">
+                    <label for="archive-search">Search {{ page.title | downcase | escape }}</label>
+                    <input type="search"
+                           id="archive-search"
+                           data-archive-input
+                           placeholder="Search by title, topic or tag">
+                </div>
+
+                <span class="archive-sort">Newest first</span>
+            </div>
+
+            <p class="archive-count"
+               data-archive-count
+               role="status"
+               hidden></p>
+
             {% case page.collection_key %}
+
                 {% when "projects" %}
-                    <div class="portfolio-grid">
+                    <div class="portfolio-grid" data-archive-group>
                         {% for item in entries %}
                             {% include project-card.html project=item variant="listing" %}
                         {% endfor %}
@@ -27,10 +55,14 @@ layout: default
                     {% include project-card.html project=lead_research variant="research" %}
 
                     {% if entries.size > 1 %}
-                        <section class="collection-more" aria-labelledby="more-research-heading">
+                        <section class="collection-more"
+                                 aria-labelledby="more-research-heading"
+                                 data-archive-group>
+
                             <div class="section-heading">
                                 <h2 id="more-research-heading">More research</h2>
                             </div>
+
                             <ul class="latest-list collection-journal">
                                 {% for item in entries %}
                                     {% unless item.url == lead_research.url %}
@@ -38,25 +70,40 @@ layout: default
                                     {% endunless %}
                                 {% endfor %}
                             </ul>
+
                         </section>
                     {% endif %}
 
                 {% when "presentations" %}
-                    <div class="portfolio-grid portfolio-grid--talks">
+                    <div class="portfolio-grid portfolio-grid--talks" data-archive-group>
                         {% for item in entries %}
                             {% include project-card.html project=item variant="presentation" %}
                         {% endfor %}
                     </div>
 
                 {% else %}
-                    <ul class="latest-list collection-journal">
+                    <ul class="latest-list collection-journal" data-archive-group>
                         {% for item in entries %}
                             {% include latest-entry.html entry=item variant="section" %}
                         {% endfor %}
                     </ul>
+
             {% endcase %}
+
+            <p class="section-empty" data-archive-empty hidden>
+                No entries match your search.
+            </p>
+
+            <nav class="archive-pagination"
+                 aria-label="Collection pagination"
+                 data-archive-pagination
+                 hidden></nav>
+
         {% else %}
             <p class="section-empty">No entries published yet.</p>
         {% endif %}
+
     </div>
 </div>
+
+<script src="{{ '/assets/js/collection-archive.js' | relative_url | escape }}" defer></script>

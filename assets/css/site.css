@@ -122,6 +122,8 @@ a:focus-visible {
 .prompt {
     color: var(--ivory);
     font-family: ui-monospace, Consolas, monospace;
+    transform: translateY(-3px);
+}
 }
 
 .navigation {

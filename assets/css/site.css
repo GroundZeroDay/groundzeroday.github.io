@@ -1158,3 +1158,128 @@ a:focus-visible {
 .page-copy > :first-child {
     margin-top: 0;
 }
+
+/* ========================================
+   About page
+   ======================================== */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 48px;
+}
+
+.about-copy {
+    padding-top: 0;
+}
+
+.about-copy > :first-child {
+    margin-top: 0;
+}
+
+.about-profile {
+    margin-bottom: 24px;
+}
+
+.about-profile h2 {
+    margin: 0 0 6px;
+    font-size: clamp(2rem, 3vw, 2.75rem);
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+}
+
+.about-profile p {
+    margin: 0;
+    color: var(--dark-copper);
+    font-weight: 600;
+}
+
+.about-panel {
+    min-width: 0;
+    padding: 28px;
+    background: var(--graphite);
+    color: var(--ivory);
+    border: 1px solid var(--gunmetal);
+    border-top: 3px solid var(--copper);
+    border-radius: 4px;
+}
+
+.about-panel h2 {
+    margin: 0 0 12px;
+    color: var(--copper);
+    font-size: 1.5rem;
+    line-height: 1.3;
+}
+
+.about-panel-label {
+    margin: 0;
+    color: var(--silver);
+    font-size: 0.875rem;
+}
+
+.about-credentials {
+    margin: 16px 0 0;
+}
+
+.about-credential {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--gunmetal);
+}
+
+.about-credential dt {
+    color: var(--copper);
+    font-weight: 700;
+}
+
+.about-credential dd {
+    margin: 0;
+    color: var(--ivory);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.about-learning {
+    margin-top: 24px;
+}
+
+.about-learning h3 {
+    margin: 0 0 8px;
+    color: var(--copper);
+    font-size: 1rem;
+}
+
+.about-learning p {
+    margin: 0;
+    color: var(--silver);
+    line-height: 1.6;
+}
+
+.about-publication {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+}
+
+.about-publication > :first-child {
+    margin-top: 0;
+}
+
+.about-publication p {
+    max-width: 85ch;
+}
+
+@media (max-width: 800px) {
+    .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+
+    .about-panel {
+        padding: 24px;
+    }
+}

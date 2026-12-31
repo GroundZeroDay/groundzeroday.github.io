@@ -1,17 +1,43 @@
 ---
-layout: page
+layout: about
 title: About
 nav_order: 50
 permalink: /about/
 description: The purpose and approach behind Ground Zero Day.
+
+profile_name: Joseph Griffin
+profile_role: Cybersecurity professional
+
+certifications:
+  - code: CISSP
+    name: Certified Information Systems Security Professional
+  - code: SC-100
+    name: Cybersecurity Architect Expert
+  - code: SC-200
+    name: Security Operations Analyst Associate
+  - code: SC-300
+    name: Identity and Access Administrator Associate
+  - code: Network+
+    name: CompTIA Network+
+
+current_learning: Hack The Box COAE, security operations and AI security.
+
+responsible_publication: |
+  The projects, research and opinions published here are my own and do not represent my employer.
+
+  I aim to share knowledge responsibly without disclosing confidential information, sensitive environments or restricted training material.
 ---
 
-Ground Zero Day is my personal technical journal, documenting my growth as a cybersecurity professional through projects, independent research, experimentation and lessons learned.
+My background is in security solutions engineering and technical consulting.
+
+My interests span security operations, identity security, offensive security and the application of artificial intelligence within cybersecurity.
+
+## Ground Zero Day
+
+Ground Zero Day is my independent technical journal. I created it to document my professional growth, explore ideas outside of my day-to-day work and develop my practical cybersecurity capabilities.
 
 ## Approach
 
-The focus is on more than finished results. I want to document the decisions behind my work, how I implement and validate solutions, what I learn when things do not work as expected, and how my capabilities develop over time.
+I believe there is value in documenting the process, not just the outcome. That includes the decisions behind a project, how a solution is validated, what doesn't work and what I learn along the way.
 
-## Responsible publication
-
-This site is intended for material that can be shared responsibly, without exposing personal information, sensitive environments or confidential work. My goal is to be transparent about where tools, including AI, contribute to the work I document.
+I use AI as a collaborative tool for research, development and experimentation, while maintaining responsibility for understanding and validating the work.

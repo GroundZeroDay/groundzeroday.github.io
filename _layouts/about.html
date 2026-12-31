@@ -1,0 +1,51 @@
+---
+layout: default
+---
+
+{% include section-masthead.html %}
+
+<div class="collection-content about-content">
+
+    <div class="about-grid">
+
+        <article class="entry-content about-copy">
+
+            <div class="about-profile">
+                <h2>{{ page.profile_name | escape }}</h2>
+                <p>{{ page.profile_role | escape }}</p>
+            </div>
+
+            {{ content }}
+
+        </article>
+
+        <aside class="about-panel" aria-labelledby="development-heading">
+
+            <h2 id="development-heading">Professional Development</h2>
+
+            <p class="about-panel-label">Selected certifications</p>
+
+            <dl class="about-credentials">
+                {% for certification in page.certifications %}
+                    <div class="about-credential">
+                        <dt>{{ certification.code | escape }}</dt>
+                        <dd>{{ certification.name | escape }}</dd>
+                    </div>
+                {% endfor %}
+            </dl>
+
+            <div class="about-learning">
+                <h3>Current Learning</h3>
+                <p>{{ page.current_learning | escape }}</p>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <section class="about-publication entry-content">
+        <h2>Responsible Publication</h2>
+        {{ page.responsible_publication | markdownify }}
+    </section>
+
+</div>
